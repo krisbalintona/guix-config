@@ -27,11 +27,10 @@
   #:use-module (krisb services netbird)
   #:use-module (gnu services messaging)
   #:use-module (gnu services monitoring)
-  #:use-module (gnu services monitoring))
+  #:use-module (gnu services monitoring)
+  #:export (base-operating-system))
 
-
-
-(define-public sublation-operating-system
+(define base-operating-system
   (operating-system
     ;; Nonguix kernel and CPU microcode. See
     ;; https://gitlab.com/nonguix/nonguix#using-nonfree-firmware-and-drivers

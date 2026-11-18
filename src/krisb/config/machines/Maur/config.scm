@@ -1,0 +1,10 @@
+(define-module (krisb config machines Maur config)
+  #:use-module (krisb features)
+  #:use-module (krisb config machines Maur home)
+  #:use-module (krisb config machines Maur system)
+  #:export (Maur-config))
+
+(define Maur-config
+  (krisb-config
+   (starting-home-environment base-home-environment)
+   (starting-operating-system base-operating-system)))
