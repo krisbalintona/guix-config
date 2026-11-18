@@ -12,9 +12,6 @@
   #:use-module (nongnu packages linux)
   #:use-module (nongnu system linux-initrd)
   #:use-module (gnu system file-systems)
-  #:use-module (sops secrets)
-  #:use-module (sops services sops)
-  #:use-module ((krisb config machines sublation device) #:prefix sublation:)
   #:use-module (gnu services containers)
   #:use-module (gnu services sysctl)
   #:use-module (gnu services containers)
@@ -113,13 +110,6 @@
      (append (feature-substitute-servers)
              common-system-services
              (cons*
-              (service sops-secrets-service-type
-                (sops-service-configuration
-                  (age-key-file sublation:%sops-age-key-file)
-                  (verbose? #t)
-                  (secrets
-                   (list
-                    ))))
               ;; Rootless podman also needs 'iptables-service-type' specifically for
               ;; its (non-internal) networks; 'nftables-service-type' will not
               ;; suffice.  See (guix) Miscellaneous Services.  We may have both,

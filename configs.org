@@ -86,22 +86,6 @@ Home secrets:
         <<sublation-home-sops-secrets>>))))
 #+end_src
 
-System secrets:
-#+begin_src scheme :noweb-ref sublation-system-modules
-  (sops secrets)
-  (sops services sops)
-  ((krisb config machines sublation device) #:prefix sublation:)
-#+end_src
-#+begin_src scheme :noweb-ref sublation-system-services
-  (service sops-secrets-service-type
-    (sops-service-configuration
-      (age-key-file sublation:%sops-age-key-file)
-      (verbose? #t)
-      (secrets
-       (list
-        <<sublation-system-sops-secrets>>))))
-#+end_src
-
 *** Mute
 
 Home secrets:
