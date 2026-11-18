@@ -14,9 +14,9 @@
   #:use-module (krisb services netbird)
   #:use-module (gnu services pm)
   #:use-module (krisb config machines Maur hardware)
-  #:export (Maur-operating-system))
+  #:export (base-operating-system))
 
-(define Maur-operating-system
+(define base-operating-system
   (operating-system
     ;; Use Nonguix's Linux kernel
     (kernel linux)

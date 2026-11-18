@@ -3,20 +3,25 @@
   #:use-module (gnu services)
   #:use-module (gnu home services)
   #:use-module (gnu home services ssh)
+  #:use-module (krisb features)
   #:export (feature-openssh))
 
 (define (feature-openssh)
-  (list (service home-openssh-service-type
-          (home-openssh-configuration
-            (add-keys-to-agent "yes")
-            (hosts
-             (list
-              (openssh-host (name "sublation")
-                            (host-name "sublation.netbird.selfhosted")
-                            (user "krisbalintona")
-                            (identity-file "~/.ssh/private-machines")
-                            (forward-agent? #t))
-              (openssh-host
-                (name "codeberg.org")
-                (user "git")
-                (identity-file "~/.ssh/git-forges"))))))))
+  (krisb-feature
+   (name 'openssh)
+   (home-services-getter
+    (lambda _
+      (list (service home-openssh-service-type
+              (home-openssh-configuration
+                (add-keys-to-agent "yes")
+                (hosts
+                 (list
+                  (openssh-host (name "sublation")
+                                (host-name "sublation.netbird.selfhosted")
+                                (user "krisbalintona")
+                                (identity-file "~/.ssh/private-machines")
+                                (forward-agent? #t))
+                  (openssh-host
+                    (name "codeberg.org")
+                    (user "git")
+                    (identity-file "~/.ssh/git-forges")))))))))))

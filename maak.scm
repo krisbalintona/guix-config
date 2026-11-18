@@ -59,18 +59,18 @@
   (let ((config-dir (host-config-dir)))
     (if (file-exists? config-dir)
         (match type
-          ('system (if (file-exists? (in-vicinity config-dir "system.scm"))
-                       (~ "(@ (~a ~a system) ~a-operating-system)"
-                          (string-join machines-path-components) hostname
-                          hostname)
-                       (error (~ "No system configuration for host \"~a\""
-                                 hostname))))
           ('home (if (file-exists? (in-vicinity config-dir "home.scm"))
-                     (~ "(@ (~a ~a home) ~a-home-environment)"
+                     (~ "(begin (use-modules (krisb features) (~a ~a config)) (krisb-config-home-environment ~a-config))"
                         (string-join machines-path-components) hostname
                         hostname)
                      (error (~ "No home configuration for host \"~a\""
-                               hostname)))))
+                               hostname))))
+          ('system (if (file-exists? (in-vicinity config-dir "system.scm"))
+                       (~ "(begin (use-modules (krisb features) (~a ~a config)) (krisb-config-operating-system ~a-config))"
+                          (string-join machines-path-components) hostname
+                          hostname)
+                       (error (~ "No system configuration for host \"~a\""
+                                 hostname)))))
         (error (~ "No configuration files for host \"~a\"" hostname)))))
 
 (define (generate-config-task level subcommand)

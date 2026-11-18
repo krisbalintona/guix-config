@@ -48,7 +48,7 @@
   #:use-module (krisb services containers)
   #:use-module (sops services sops)
   #:use-module (gnu home services backup)
-  )
+  #:export (base-home-environment))
 
 (define podman-socket-path
   (string-append (getenv "XDG_RUNTIME_DIR") "/podman/podman.sock"))
@@ -147,7 +147,7 @@
     (output-type "dotenv")
     (permissions #o400)))
 
-(define-public sublation-home-environment
+(define base-home-environment
   (home-environment
     (packages
      (append

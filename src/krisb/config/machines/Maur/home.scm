@@ -6,7 +6,7 @@
   #:use-module (gnu home services desktop)
   #:use-module (gnu home services shells)
   #:use-module (gnu home services niri) ; 'home-niri-service-type'
-  #:use-module (gnu home services syncthing) ; sy
+  #:use-module (gnu home services syncthing) ; syncthing
   #:use-module (gnu packages base)      ; gnu-make
   #:use-module (gnu packages linux)
   #:use-module (gnu packages admin)     ; tree
@@ -25,11 +25,10 @@
   #:use-module (krisb home services audio)
   #:use-module (krisb home services netbird)
   #:use-module (krisb config machines features vcs)
-  #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features syncthing)
-  #:export (Maur-home-environment))
+  #:export (base-home-environment))
 
-(define Maur-home-environment
+(define base-home-environment
   (home-environment
     (packages (list x11-ssh-askpass
                     neovim
@@ -48,8 +47,7 @@
                     btop
                     ripgrep))
     (services
-     (append (feature-openssh)
-             (feature-syncthing)
+     (append (feature-syncthing)
              (feature-jujutsu)
              (feature-git)
              (list (service home-netbird-ui-service-type

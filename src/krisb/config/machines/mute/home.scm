@@ -20,11 +20,9 @@
   #:use-module (gnu packages wordnet)
   #:use-module (gnu services dict)
   #:use-module (gnu home services dict)
-  )
+  #:export (base-home-environment))
 
-
-
-(define-public mute-home-environment
+(define base-home-environment
   (home-environment
     (packages
      (append
