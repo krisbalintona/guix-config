@@ -16,7 +16,7 @@
   #:use-module (gnu home services shells)
   #:use-module (sops secrets)
   #:use-module (sops home services sops)
-  #:use-module ((krisb config machines sublation device) #:prefix sublation:)
+  #:use-module (krisb config machines sublation device)
   #:use-module (gnu services containers)
   #:use-module (gnu home services containers)
   #:use-module (gnu packages containers)
@@ -191,7 +191,7 @@
              (cons*
               (service home-sops-secrets-service-type
                 (home-sops-service-configuration
-                  (age-key-file sublation:%sops-age-key-file)
+                  (age-key-file %sops-age-key-file)
                   (verbose? #t)
                   (secrets
                    (list

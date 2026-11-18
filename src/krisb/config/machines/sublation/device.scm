@@ -9,11 +9,7 @@
 ;;; SOPS
 ;;
 
-(define %sops-age-key-file
-  (let ((path "/home/krisbalintona/.config/sops/age/keys.txt"))
-    (if (file-exists? path)
-        path
-        (error "Age key file not found:" path))))
+(define %sops-age-key-file "/home/krisbalintona/.config/sops/age/keys.txt")
 
 
 ;;
