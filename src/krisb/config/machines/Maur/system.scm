@@ -6,6 +6,7 @@
   #:use-module (gnu services nix)
   #:use-module (gnu services cups)
   #:use-module (gnu services desktop)
+  #:use-module (gnu services dbus)      ; polkit-service-type
   #:use-module (gnu services networking)
   #:use-module (gnu services ssh)
   #:use-module (gnu services xorg)
