@@ -153,30 +153,6 @@
               (simple-service 'sysctl-nftables-forwarding
                   sysctl-service-type
                 '(("net.ipv4.ip_forward" . "1")))
-              (service fail2ban-service-type)
-              (simple-service 'fail2ban-openssh
-                  fail2ban-service-type
-                (list
-                 (fail2ban-jail-configuration
-                   (name "sshd")
-                   (enabled? #t)
-                   (max-retry 5)
-                   (find-time "10m")
-                   (ban-time "1h"))))
-              (simple-service 'fail2ban-caddy
-                  fail2ban-service-type
-                (list 
-                 (fail2ban-jail-configuration
-                   (name "caddy-bots")
-                   (enabled? #t)
-                   (max-retry 3)
-                   (find-time "5m")
-                   (ban-time "1h")
-                   (log-path
-                    '("/home/krisbalintona/services/caddy/log/copyparty.log"))
-                   (filter
-                    (fail2ban-jail-filter-configuration
-                      (name "nginx-botsearch"))))))
               (service netbird-service-type
                 (netbird-configuration
                  (respawn? #f)))
