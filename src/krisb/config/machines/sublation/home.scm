@@ -1419,7 +1419,7 @@
                   (list
                    (oci-container-configuration
                      (provision "wrtag")
-                     (image "ghcr.io/sentriz/wrtag:v0.33.0")
+                     (image "ghcr.io/sentriz/wrtag:latest")
                      (container-user "1000:1000")
                      (host-environment
                       (list
