@@ -1,0 +1,14 @@
+#+title: My machines
+
+* =sublation=: Home lab server
+
+=sublation= is the host name of the machine I use as a headless server to self-host various services in my small home lab.
+
+** Self-hosted services
+
+*** Wrtag: Music tagging and post-processing tool
+
+Alternatives:
++ Beets
++ MusicBrainz Picard
++ [[https://www.jthink.net/songkong/][SongKong Music Tagger]]
