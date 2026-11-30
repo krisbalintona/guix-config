@@ -108,6 +108,15 @@ A note about incompressible data:
 
 [fn:4] From the "Handling incompressible data" section of [[https://chrisdown.name/2026/03/24/zswap-vs-zram-when-to-use-what.html][Debunking zswap and zram myths]]. Basically: the kernel can detect incompressible pages and quickly reject them.
 
+* =vm.vfs_cache_pressure=
+
+Read about what this kernel parameter is, its effect, and how to find the right value for your system and workload in this simple article: [[https://webhosting.de/en/vm-vfs-cache-pressure-linux-filesystem-cache-tuning-optimization/][vm.vfs_cache_pressure Explained – Getting the Most Out of the Linux Filesystem Cache - Web Hosting]]. In short:
+#+begin_quote
+The Virtual Filesystem provides a common layer for ext4, XFS, Btrfs, and others, and stores Dentries and inodes in RAM, so that directory scans and repeated accesses remain fast. The page cache, on the other hand, holds the actual file blocks; both caches complement each other but compete for memory under pressure. The more small files and frequent repeated accesses there are, the more the application benefits from a high metadata hit rate. This is exactly where =vm.vfs_cache_pressure= comes into play: I can control whether Linux retains this metadata or quickly evicts it.
+#+end_quote
+
+For use cases like media servers or torrent boxes with high seeding, reads are quite crucial, doubly so since those files are stored on HDDs, not SSDs. For seeding especially, there will be many reads across many files. Consequently, a lower value is preferable to keep more of the VFS cache in memory. (Though, there is a risk of reaching OOM scenarios easier because VFS page cache entries will be more reluctantly reclaimed. So adequate memory/swap is desirable with lower values.)
+
 * Other resources
 
 + [[https://linuxblog.io/free-vs-available-memory-in-linux/][Free vs. Available Memory in Linux]]
