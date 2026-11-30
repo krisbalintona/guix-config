@@ -25,7 +25,6 @@
   #:use-module (krisb home services audio)
   #:use-module (krisb home services netbird)
   #:use-module (krisb config machines features vcs)
-  #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features syncthing)
   #:export (base-home-environment))
 
@@ -48,8 +47,7 @@
                     btop
                     ripgrep))
     (services
-     (append (feature-openssh)
-             (feature-syncthing)
+     (append (feature-syncthing)
              (feature-jujutsu)
              (feature-git)
              (list (service home-netbird-ui-service-type
