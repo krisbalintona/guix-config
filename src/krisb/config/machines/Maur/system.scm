@@ -39,7 +39,8 @@
                   %base-user-accounts))
 
     (services
-     (append (list (service power-profiles-daemon-service-type)
+     (append (list (service bluetooth-service-type)
+                   (service power-profiles-daemon-service-type)
                    (service netbird-service-type
                      (netbird-configuration
                       (respawn? #f)))
