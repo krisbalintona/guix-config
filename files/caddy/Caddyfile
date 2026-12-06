@@ -263,7 +263,6 @@
 		not maxmind_geolocation {
 			db_path /var/lib/geoip/GeoLite2-City.mmdb
 			allow_countries US
-			allow_subdivisions IL GA
 		}
 	}
 
