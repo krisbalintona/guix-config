@@ -12,9 +12,11 @@
             file-system-hdd-1-media
             file-system-hdd-1-torrents-incomplete
             file-system-hdd-1-immich
+            file-system-hdd-1-copyparty
             file-system-hdd-2-media
             file-system-hdd-2-torrents-incomplete
             file-system-hdd-2-immich
+            file-system-hdd-2-copyparty
 
             mergerfs-pool-media
             mergerfs-pool-torrents-incomplete
@@ -23,6 +25,7 @@
             shepherd-service-mergerfs-media
             shepherd-service-mergerfs-torrents-incomplete
             shepherd-service-mergerfs-immich
+            shepherd-service-mergerfs-copyparty
 
             swap-space-swapfile))
 
@@ -122,6 +125,8 @@
 
 (define hdd-1-mount-point-immich (string-append hdd-1-mount-point "/immich"))
 
+(define hdd-1-mount-point-copyparty (string-append hdd-1-mount-point "/copyparty"))
+
 ;; HDD 2
 (define hdd-2-uuid "949d6370-7963-44cf-8668-53a3fe81e06c")
 
@@ -133,6 +138,8 @@
   (string-append hdd-2-mount-point "/torrents-incomplete"))
 
 (define hdd-2-mount-point-immich (string-append hdd-2-mount-point "/immich"))
+
+(define hdd-2-mount-point-copyparty (string-append hdd-2-mount-point "/copyparty"))
 
 ;; HDD 1
 (define file-system-hdd-1-media
@@ -168,6 +175,14 @@
     (options "subvol=@immich,compress=zstd")
     (create-mount-point? #t)))
 
+(define file-system-hdd-1-copyparty
+  (file-system
+    (device (uuid hdd-1-uuid))
+    (mount-point hdd-1-mount-point-copyparty)
+    (type "btrfs")
+    (options "subvol=@copyparty,compress=zstd")
+    (create-mount-point? #t)))
+
 ;; HDD 2
 (define file-system-hdd-2-media
   (file-system
@@ -198,6 +213,15 @@
     (options "subvol=@immich,compress=zstd")
     (create-mount-point? #t)))
 
+(define file-system-hdd-2-copyparty
+  (file-system
+    (device (uuid hdd-2-uuid))
+    (mount-point hdd-2-mount-point-copyparty)
+    (type "btrfs")
+    (options "subvol=@copyparty,compress=zstd")
+    (create-mount-point? #t)))
+
+;; MergerFS pools ('file-system' records)
 (define mergerfs-pool-media
   (file-system
     (device
@@ -235,6 +259,7 @@
      (list file-system-hdd-1-torrents-incomplete
            file-system-hdd-2-torrents-incomplete
            mergerfs-pool-media))))
+
 (define mergerfs-pool-immich
   (file-system
     (device
@@ -246,7 +271,20 @@
                     ",category.create=mfs,minfreespace=10G"))
     (dependencies (list file-system-hdd-1-immich file-system-hdd-2-immich))))
 
-;;; 2026-07-02: A temporary solution for Mergerfs pools
+(define mergerfs-pool-copyparty
+  (file-system
+    (device
+     (string-append hdd-1-mount-point-immich ":" hdd-2-mount-point-immich))
+    (mount-point "/home/krisbalintona/services/copyparty/data")
+    (type "fuse.mergerfs")
+    (options
+     (string-append mergerfs-mount-options-base
+                    ",category.create=mfs,minfreespace=10G"))
+    (dependencies (list file-system-hdd-1-copyparty file-system-hdd-2-copyparty))))
+
+;;; 2026-07-02: A temporary solution for Mergerfs pools.  See the
+;;; 'mergerfs-pools' system 'simple-service' where the services
+;;; defined below extend the 'shepherd-root-service-type'.
 ;;
 ;; Guix's 'file-system' record accepts mergerfs's colon-separated
 ;; branch syntax, and the entry mounts without error when all branches
@@ -346,7 +384,7 @@ live underneath."
    (list hdd-1-mount-point-torrents-incomplete
          hdd-2-mount-point-torrents-incomplete)
    (string-append media-mount-point "/downloads/bittorrent/incomplete")
-   ;; 2026-07-02: Manually copied from 'mergerfs-pool-media'
+   ;; 2026-07-02: Manually copied from 'mergerfs-pool-torrents-incomplete'
    (string-append mergerfs-mount-options-base
                   ",category.create=mfs,minfreespace=10G")
    ;; This mount point lives inside the shepherd service created in
@@ -359,7 +397,16 @@ live underneath."
    'immich
    (list hdd-1-mount-point-immich hdd-2-mount-point-immich)
    "/home/krisbalintona/services/immich/data"
-   ;; 2026-07-02: Manually copied from 'mergerfs-pool-media'
+   ;; 2026-07-02: Manually copied from 'mergerfs-pool-immich'
+   (string-append mergerfs-mount-options-base
+                  ",category.create=mfs,minfreespace=10G")))
+
+(define shepherd-service-mergerfs-copyparty
+  (mergerfs-shepherd-service
+   'copyparty
+   (list hdd-1-mount-point-copyparty hdd-2-mount-point-copyparty)
+   "/home/krisbalintona/services/copyparty/data"
+   ;; 2026-07-02: Manually copied from 'mergerfs-pool-copyparty'
    (string-append mergerfs-mount-options-base
                   ",category.create=mfs,minfreespace=10G")))
 

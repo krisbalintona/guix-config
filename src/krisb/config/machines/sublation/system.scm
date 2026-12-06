@@ -68,7 +68,7 @@
     (timezone "America/Chicago")
     (keyboard-layout (keyboard-layout "us"))
     (host-name "sublation")
-    
+
     ;; The list of user accounts ('root' is implicit).
     (users (cons* (user-account
                     (name "krisbalintona")
@@ -168,7 +168,8 @@
               (simple-service 'mergerfs-pools shepherd-root-service-type
                 (list shepherd-service-mergerfs-media
                       shepherd-service-mergerfs-torrents-incomplete
-                      shepherd-service-mergerfs-immich))
+                      shepherd-service-mergerfs-immich
+                      shepherd-service-mergerfs-copyparty))
               (service network-manager-service-type)
               (service wpa-supplicant-service-type)
               (service ntp-service-type)
@@ -180,7 +181,7 @@
                   (handle-lid-switch-external-power 'ignore)
                   (lid-switch-ignore-inhibited? #t)))
               %base-services)))
-    
+
     (bootloader (bootloader-configuration
                   (bootloader grub-efi-bootloader)
                   (targets (list "/boot/efi"))
@@ -193,10 +194,13 @@
                          file-system-hdd-1-media
                          file-system-hdd-1-torrents-incomplete
                          file-system-hdd-1-immich
+                         file-system-hdd-1-copyparty
                          ;; HDD 2
                          file-system-hdd-2-media
                          file-system-hdd-2-torrents-incomplete
                          file-system-hdd-2-immich
+                         file-system-hdd-2-copyparty
+
                          %base-file-systems))
 
     (swap-devices
