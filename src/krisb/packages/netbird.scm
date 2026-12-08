@@ -25,7 +25,7 @@
 ;; NOTE(KrisB): Package definition copied from
 ;; https://codeberg.org/technicalrenaissance/renaissance/
 
-(define %netbird-version "0.81.2")
+(define %netbird-version "0.85.0")
 
 (define %netbird-source
   (origin
@@ -35,7 +35,7 @@
            (commit (string-append "v" %netbird-version))))
     (file-name (git-file-name "netbird" %netbird-version))
     (sha256
-     (base32 "1c68pqs2041ay5iqm5zp0i8fylr8vm7nwziggz3zg467gc2kf54j"))))
+     (base32 "0h4lr06sacp7my6gjbsn8mb6qc9ipsa85bjdmdzqsvav84sg94fg"))))
 
 ;; Fixed-output derivation populating the Go module cache. Passing
 ;; #:hash / #:hash-algo through computed-file's #:options makes this a
@@ -99,8 +99,14 @@
     #:local-build? #f
     #:options
     (list #:hash-algo 'sha256
-          #:hash (base32 "00pgfnw8mjj2chya4k62fvbcf4rsfdqxkbd97ncg5q2gxjc43qvb")
+          #:hash (base32 "0xiiij47r8xd8nbb2pr8xpmdd1lvkwfg7gizb3j41n2bi0xfhrp0")
           #:recursive? #t)))
+
+
+;;
+;;; Netbird client
+;;
+;; Connects a machine to the Netbird network.
 
 (define netbird
   (package
@@ -184,20 +190,22 @@
 peer-to-peer mesh networking.")
     (license (list license:bsd-3 license:agpl3))))
 
-;; netbird-ui: the desktop UI (Wails v3, GTK4 + WebKitGTK 6, with a
-;; React/TypeScript frontend).  It lives in the same Go module as the
-;; client, so it reuses `netbird-go-modules' for the Go side.  The
-;; frontend needs two more things that cannot be produced in the
-;; offline build container: node_modules and the Wails-generated
-;; TypeScript bindings.  `netbird-ui-frontend-deps' fetches both in a
-;; second fixed-output derivation, same technique as above.
+
 ;;
-;; DRAFT, untested.  Things to check on the first build:
-;; - the package manager: pnpm if the frontend has a pnpm-lock.yaml
-;;   (version pinned below, match `packageManager' in
-;;   client/ui/frontend/package.json), otherwise `npm ci'.
+;;; Netbird UI
+;;
+;; This is the desktop UI (Wails v3, GTK4 + WebKitGTK 6, with a
+;; React/TypeScript frontend).
+;;
+;; It lives in the same Go module as the client, so it reuses
+;; 'netbird-go-modules' for the Go side.  The frontend needs two more
+;; things that cannot be produced in the offline build container:
+;; node_modules and the Wails-generated TypeScript bindings.
+;; 'netbird-ui-frontend-deps' fetches both in a second fixed-output
+;; derivation, same technique as above.
 
-;; Matches `packageManager' in client/ui/frontend/package.json.
+;; Matches the value of 'packageManager' in
+;; client/ui/frontend/package.json in the Netbird repository.
 (define %pnpm-version "11.4.0")
 
 (define (netbird-ui-frontend-deps version source)
@@ -285,7 +293,7 @@ peer-to-peer mesh networking.")
     #:local-build? #f
     #:options
     (list #:hash-algo 'sha256
-          #:hash (base32 "0qr1x1fmnmd7r6acf541cj6vpb7gqk8wni3arx3al9sl3z85nwhd")
+          #:hash (base32 "1kghq0w455x8dccj96dd4g7h627bjwa88y4kdjf04gd4bgxf1zg8")
           #:recursive? #t)))
 
 (define netbird-ui
