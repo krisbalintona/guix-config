@@ -1,4 +1,13 @@
 (list (channel
+        (name 'jointhefreeworld)
+        (url "https://github.com/jjba23/guix-jointhefreeworld")
+        (branch "trunk")
+        (introduction
+         (make-channel-introduction
+          "b0ac3f05075d7959860fc9e1db5871acddea3986"
+          (openpgp-fingerprint
+           "83BC 6E1C 8726 B8C2 97F8  D16E 24F4 6738 CE11 4AF6"))))
+      (channel
         (name 'sops-guix)
         (url "https://github.com/fishinthecalculator/sops-guix")
         (branch "main")
