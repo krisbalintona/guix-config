@@ -110,8 +110,7 @@
     ;; Below is the list of system services.  To search for available
     ;; services, run 'guix system search KEYWORD' in a terminal.
     (services
-     (append (feature-substitute-servers)
-             common-system-services
+     (append common-system-services
              (cons*
               ;; Rootless podman also needs 'iptables-service-type' specifically for
               ;; its (non-internal) networks; 'nftables-service-type' will not

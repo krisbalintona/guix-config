@@ -6,6 +6,8 @@
   #:use-module (gnu services)
   #:use-module (gnu services base)
   #:use-module (guix gexp)
+
+  #:use-module (krisb features)
   #:export (feature-substitute-servers))
 
 (define %signing-keys-dir
@@ -16,19 +18,14 @@
   (string-append %signing-keys-dir "/" path))
 
 (define (feature-substitute-servers)
-  (list
-   ;; Nonguix
-   (simple-service 'substitutes-nonguix
-       guix-service-type
-     (guix-extension
-       (authorized-keys
-        (list (local-file (signing-keys-path "nonguix.pub"))))
-       (substitute-urls
-        (list "https://substitutes.nonguix.org"))))
-   ;; Guix Moe
-   (simple-service 'substitutes-guix-moe
-       guix-service-type
-     (guix-extension
-       (authorized-keys
-        (list (local-file (signing-keys-path "guix-moe.pub"))))
-       (substitute-urls (list "https://cache-cdn.guix.moe"))))))
+  (krisb-feature
+   (name 'substitute-servers)
+   (system-services-getter
+    (lambda _
+      (list (simple-service 'substitutes-nonguix ; Nonguix
+                guix-service-type
+              (guix-extension
+                (authorized-keys
+                 (list (local-file (signing-keys-path "nonguix.pub"))))
+                (substitute-urls
+                 (list "https://substitutes.nonguix.org")))))))))
