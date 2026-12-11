@@ -105,6 +105,13 @@
              ">"
              channels-lock-file)
        #:verbose? #t)
+    ;; Add copyright information to the top of file
+    (run (list "reuse" "annotate"
+               "--copyright=Kristoffer Balintona <krisbalintona@gmail.com>"
+               "--license=GPL-3.0-or-later"
+               channels-lock-file)
+         #:allow-failure? #f
+         #:dev-null? #t)
     (log-info (~ "~a lock file at ~a~%"
                  (if already-exists? "Updated existing" "Created new")
                  channels-lock-file))))
