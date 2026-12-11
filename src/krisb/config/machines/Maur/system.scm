@@ -15,7 +15,10 @@
   #:use-module (krisb services netbird)
   #:use-module (gnu services pm)
   #:use-module (krisb config machines Maur hardware)
-  #:export (base-operating-system))
+  #:export (username
+            base-operating-system))
+
+(define username "krisbalintona")
 
 (define base-operating-system
   (operating-system
@@ -30,10 +33,10 @@
     (host-name "Maur")
 
     (users (cons* (user-account
-                    (name "krisbalintona")
+                    (name username)
                     (comment "Kristoffer Balintona")
                     (group "users")
-                    (home-directory "/home/krisbalintona")
+                    (home-directory (string-append "/home/" username))
                     (supplementary-groups '("wheel" "netdev" "audio" "video"))
                     (shell (file-append fish "/bin/fish")))
                   %base-user-accounts))
