@@ -102,13 +102,10 @@
 (define (lock)
   "Create a channels file for the current Guix profile."
   (let ((already-exists? (file-exists? channels-lock-file)))
-    ($ (list (entry-point)
-             "describe"
-             "--format=channels"
-             channels-file
-             ">"
-             channels-lock-file)
-       #:verbose? #t)
+    (run-pipeline (list (stage (list (entry-point) "describe"
+                                     "--format=channels" channels-file)
+                               #:tee channels-lock-file))
+                  #:capture? #t)
     ;; Add copyright information to the top of file
     (run (list "reuse" "annotate"
                "--copyright=Kristoffer Balintona <krisbalintona@gmail.com>"
