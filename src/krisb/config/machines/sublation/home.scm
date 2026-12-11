@@ -427,11 +427,6 @@
               (simple-service 'home-oci-pocket-id
                   home-oci-service-type
                 (oci-extension
-                 (networks
-                  (list
-                   (oci-network-configuration
-                    (name "pocket-id-network")
-                    (internal? #t))))
                  (containers
                   (list
                    (let ((encryption-key-file
@@ -439,36 +434,36 @@
                      (oci-container-configuration
                        (provision "pocket-id")
                        (requirement '(home-oci-pocket-id-socket))
-                       ;; TODO 2026-01-02: Use the hardened distroless images they
-                       ;; have.  Though requires more setup since the Pocket ID
-                       ;; process runs as non-root and their default distro
-                       ;; containers configure persmissiona automatically; to make
-                       ;; permissions work in a fresh container (which Guix does on
-                       ;; shepherd service restart) I have to set up those
-                       ;; permissions myself.  See https://pocket-id.org/d
-                       ;; ocs/advanced/hardening
                        (image "ghcr.io/pocket-id/pocket-id:latest")
+                       ;; TODO 2026-12-10T19:40: Since v3, Pocket ID
+                       ;; is distroless and its container process runs
+                       ;; as user 65532 by default.  This complicates
+                       ;; my current setup, so instead set the
+                       ;; container user and add '--userns=keep-id'
+                       ;; for now
+                       (container-user "1000:1000")
                        (environment
                         (list "PORT=3111"
-                              "TRUST_PROXY=true"    ; Whether behind a reverse proxy
+                              "TRUST_PROXY=true" ; Whether behind a reverse proxy
                               "APP_URL=https://pocket-id.kristofferbalintona.me"
                               (cons "ENCRYPTION_KEY_FILE" encryption-key-file)
-                              "PUID=1000"             ; Default
-                              "PGID=1000"             ; Default
                               ;; Use unix sockets (UDS)
                               (cons "UNIX_SOCKET" pocket-id-socket)
-                              ;; When false (default), send a "heartbeat" to add my
-                              ;; instance to the total Pocket ID count.  Although
-                              ;; I'd like to keep this false, this container's
-                              ;; network is internal, so it cannot actually send the
-                              ;; heartbeat.  This results in a bunch of extraneous
-                              ;; messages in the log.  Maybe in the future I can
-                              ;; figure out how to get around this while maintaining
-                              ;; network security...
+                              ;; When false (default), send a
+                              ;; "heartbeat" to add my instance to the
+                              ;; total Pocket ID count.  Although I'd
+                              ;; like to keep this false, this
+                              ;; container's network is internal, so
+                              ;; it cannot actually send the
+                              ;; heartbeat.  This results in a bunch
+                              ;; of extraneous messages in the log.
+                              ;; Maybe in the future I can figure out
+                              ;; how to get around this while
+                              ;; maintaining network security...
                               "ANALYTICS_DISABLED=true"))
-                       (network "pocket-id-network")
                        (volumes
                         `(("/home/krisbalintona/services/pocket-id/data" . "/app/data")
+                          ("/home/krisbalintona/services/pocket-id/cache" . "/app/cache")
                           ,(cons encryption-key-file encryption-key-file)
                           ,(cons pocket-id-socket-dir pocket-id-socket-dir)))
                        (extra-arguments '("--userns=keep-id"))
