@@ -10,6 +10,8 @@
   #:use-module (gnu services)
   #:use-module (gnu home services)
   #:use-module (gnu home services shepherd)
+
+  #:use-module (krisb packages easyeffects)
   #:export (home-easyeffects-configuration
             home-easyeffects-configuration?
             home-easyeffects-service-type))
@@ -35,12 +37,7 @@
                   ;; currently.
                   (default (list lsp-plugins calf mda-lv2 x42-plugins zam-plugins)))
   (arguments home-easyeffects-configuration-arguments ; List of strings
-             ;; 2026-11-11 TODO: The packaged version of EasyEffects
-             ;; is currently 7.2.5.  But starting version 8.0.0, this
-             ;; flag has been deprecated in favor of the
-             ;; --service-mode flag.  When EasyEffects is upgraded to
-             ;; >8.0.0, the flag below should be be changed.
-             (default (list "--gapplication-service")))
+             (default (list "--service-mode")))
   (log-file home-easyeffects-configuration-log-file ; #f, file path, or a gexp evaluating to a file path
             (default #~(string-append (getenv "HOME") "/.local/state/easyeffects/easyeffects.log")))
   (respawn? home-easyeffects-configuration-respawn? ; boolean
@@ -86,7 +83,7 @@
                               '#$arguments)
                         #:log-file #$log-file
                         #:environment-variables
-                        ;; EasyEffects needs a env var display value
+                        ;; EasyEffects needs an env var display value
                         ;; in order to open its graphical UI.
                         (cons (string-append "WAYLAND_DISPLAY="
                                              (service-running-value (lookup-service 'wayland-display)))
