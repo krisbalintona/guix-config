@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 function fish_vcs_prompt --description 'Print all vcs prompts'
     # If a prompt succeeded, we assume that it's printed the correct info.
     # This is so we don't try svn if git already worked.

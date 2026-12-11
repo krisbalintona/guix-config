@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 (define-module (maak)
   #:declarative? #t
   #:use-module (srfi srfi-1)

@@ -1,4 +1,9 @@
 #!/usr/bin/bash
+
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Import music release directory with wrtag.  See the wrtag docs for
 # the wrtag API:
 # https://github.com/sentriz/wrtag?tab=readme-ov-file#api

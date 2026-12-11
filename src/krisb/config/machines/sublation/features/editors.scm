@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 (define-module (krisb config machines sublation features editors)
   #:use-module (gnu packages text-editors)
   #:use-module (gnu packages vim)

@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 
 # * Email

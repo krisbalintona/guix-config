@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 ## where to store your database, default is your system data directory
 ## linux/mac: ~/.local/share/atuin/history.db
 ## windows: %USERPROFILE%/.local/share/atuin/history.db

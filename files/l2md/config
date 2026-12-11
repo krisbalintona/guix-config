@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Configuration file for lore2maildir (l2md).  Documentation found:
 # https://kernel.googlesource.com/pub/scm/linux/kernel/git/dborkman/l2md/+/refs/heads/master/README
 

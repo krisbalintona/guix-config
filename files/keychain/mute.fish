@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 if status is-login
     and status is-interactive
     # Ensure SHELL is properly.  Keychain uses this to infer how to

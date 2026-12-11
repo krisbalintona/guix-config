@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 (list (channel
         (name 'jointhefreeworld)
         (url "https://github.com/jjba23/guix-jointhefreeworld")

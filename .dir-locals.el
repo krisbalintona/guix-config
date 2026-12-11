@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 ((scheme-mode
   .
   ((eval . (setopt-local geiser-guile-load-path (list (expand-file-name "src"))))

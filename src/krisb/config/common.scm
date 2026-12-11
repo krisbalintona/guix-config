@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 (define-module (krisb config common)
   #:use-module (guix gexp)     ; Provides local-file, plain-file, etc.
   #:use-module (guix build utils)

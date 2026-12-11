@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
 #+title: My machines
 
 * =sublation=: Home lab server

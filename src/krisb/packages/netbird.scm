@@ -1,3 +1,8 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;; SPDX-FileContributor: Claude Sonnet 5.5 (claude-sonnet-5-5) via Claude Code
+;;;
+;;; SPDX-License-Identifier: CC0-1.0
+
 (define-module (krisb packages netbird)
   #:use-module (guix packages)
   #:use-module (guix git-download)

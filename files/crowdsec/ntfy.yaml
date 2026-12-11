@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Taken from
 # https://nkaushik.in/writing/securing-your-homelab-with-crowdsec-traefik-and-docker/
 type: http          

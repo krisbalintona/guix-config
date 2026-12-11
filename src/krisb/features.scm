@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 ;; This module is based on the "features" abstraction of RDE:
 ;; https://git.sr.ht/~abcdw/rde.
 

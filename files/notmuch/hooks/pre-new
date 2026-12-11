@@ -1,5 +1,9 @@
 #!/bin/sh
 
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # pre-new --- Notmuch rules that run after notmuch new
 
 # Actually delete emails with "deleted" tag. Taken from

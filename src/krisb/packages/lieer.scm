@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 ;; NOTE 2025-05-23: The above packages are the result of trying to
 ;; package python-lieer, the lieer python package.  We leverage the
 ;; “pypi” Guix importer, which imports python package metadata from

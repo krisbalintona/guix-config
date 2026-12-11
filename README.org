@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
 #+title: Personal Guix configuration files
 
 This repository contains the configuration files for all machines that use Guix. All configuration files (~home-environment~ and ~operating-system~ records for all of my machines) may be found under =src/krisb/config=.

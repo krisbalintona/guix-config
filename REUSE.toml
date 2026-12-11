@@ -1,0 +1,25 @@
+version = 1
+
+[[annotations]]
+path = ["files/sops/mute.yaml", "files/sops/sublation.yaml"]
+SPDX-FileCopyrightText = "2026 Kristoffer Balintona <krisbalintona@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = [
+  "files/gmi/*.json",
+  "files/fish/fish_plugins",
+  "files/enchant/enchant.ordering",
+]
+SPDX-FileCopyrightText = "2026 Kristoffer Balintona <krisbalintona@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "signing-keys/nonguix.pub"
+SPDX-FileCopyrightText = "Nonguix contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "files/fish/fish_plugins"
+SPDX-FileCopyrightText = "2026 Kristoffer Balintona <krisbalintona@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 keys:
   - &age_root age18spez0z3wvzw05nhhrka9gmjfvcvhyj7decnw9j4a9xn8m0vyexs0he23r
   - &age_mute age1gg5gdvp3kk5fd8ypuq94xyn9dtsak2exe4gdrp3k2phuffn65yzshkmeg8

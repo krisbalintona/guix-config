@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Provides fuzzy completion for commands and recursive file/directory
 # search for paths.  Just bind the command fzf_complete.
 #

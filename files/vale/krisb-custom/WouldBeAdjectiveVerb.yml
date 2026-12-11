@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Taken from https://vale.sh/explorer/would_be_jj_vb/
 extends: sequence
 message: "Did you mean '%[2]s %[3]s *to* %[4]s'?"

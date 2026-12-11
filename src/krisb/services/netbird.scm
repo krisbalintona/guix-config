@@ -1,3 +1,7 @@
+;;; SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+;;;
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+
 ;; In previous versions of netbird, the netbird status and netbird serve commands
 ;; sometimes required for the netbird socket in two different locations:
 ;;     /var/run/netbird.sock (default, https://docs.netbird.io/client/grpc-socket)
