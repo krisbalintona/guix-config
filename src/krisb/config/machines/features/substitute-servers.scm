@@ -20,11 +20,4 @@
        (authorized-keys
         (list (local-file (signing-keys-path "nonguix.pub"))))
        (substitute-urls
-        (list "https://substitutes.nonguix.org"))))
-   ;; Guix Moe
-   (simple-service 'substitutes-guix-moe
-       guix-service-type
-     (guix-extension
-       (authorized-keys
-        (list (local-file (signing-keys-path "guix-moe.pub"))))
-       (substitute-urls (list "https://cache-cdn.guix.moe"))))))
+        (list "https://substitutes.nonguix.org"))))))
