@@ -6,7 +6,7 @@
        (name 'jointhefreeworld)
        (url "https://github.com/jjba23/guix-jointhefreeworld")
        (branch "trunk")
-       (commit "70e6935f3aeb6aeb0e9c5ee7672ff36466078af1")
+       (commit "4461bfc3f3a829dc3a5cb6e0abec77b5582d598a")
        (introduction
         (make-channel-introduction
          "b0ac3f05075d7959860fc9e1db5871acddea3986"
@@ -16,7 +16,7 @@
        (name 'sops-guix)
        (url "https://github.com/fishinthecalculator/sops-guix")
        (branch "main")
-       (commit "c53e27e533836ea8595626ba6796dee5362f8c4a")
+       (commit "c3045852cec9e1d4ffa125661789ed22a673cffb")
        (introduction
         (make-channel-introduction
          "0bbaf1fdd25266c7df790f65640aaa01e6d2dbc9"
@@ -26,7 +26,7 @@
        (name 'abbe)
        (url "https://codeberg.org/group/guix-modules.git")
        (branch "mainline")
-       (commit "8fd26e917bbbbfcefcc3603d404290b070fea4d9")
+       (commit "a819dd55672f454bcb09c977004f4055d916ed25")
        (introduction
         (make-channel-introduction
          "8c754e3a4b49af7459a8c99de130fa880e5ca86a"
@@ -36,7 +36,7 @@
        (name 'rosenthal)
        (url "https://codeberg.org/hako/rosenthal.git")
        (branch "trunk")
-       (commit "bfe0d7379d399c7886e7c991d0c4bd01a3dfb015")
+       (commit "0c7b110f445ef15b2f0b10186236cc305ec448d7")
        (introduction
         (make-channel-introduction
          "7677db76330121a901604dfbad19077893865f35"
@@ -56,7 +56,7 @@
        (name 'nonguix)
        (url "https://gitlab.com/nonguix/nonguix")
        (branch "master")
-       (commit "2b2e1002c620ec53115d20c96ecdd2ce7236da25")
+       (commit "7dfd201545cf44b9ded61d04a2b3f27b768a39c4")
        (introduction
         (make-channel-introduction
          "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -66,7 +66,7 @@
        (name 'guix)
        (url "https://codeberg.org/guix/guix.git")
        (branch "master")
-       (commit "bf6ebeef847656bdb49e669aab4cb3cb55f0bc63")
+       (commit "a411f60d5fd1024cc632e147db6f8bbe769267a3")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
