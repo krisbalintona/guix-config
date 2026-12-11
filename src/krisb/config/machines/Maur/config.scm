@@ -1,9 +1,11 @@
 (define-module (krisb config machines Maur config)
   #:use-module (krisb features)
-  #:use-module (krisb config machines Maur features auth)
-  #:use-module (krisb config machines Maur features memory)
   #:use-module (krisb config machines Maur home)
   #:use-module (krisb config machines Maur system)
+
+  #:use-module (krisb config machines Maur features auth)
+  #:use-module (krisb config machines Maur features memory)
+  #:use-module (krisb config machines features substitute-servers)
   #:export (Maur-config))
 
 (define Maur-config
@@ -12,4 +14,5 @@
    (starting-operating-system base-operating-system)
    (features
     (list (feature-openssh)
-          (feature-earlyoom)))))
+          (feature-earlyoom)
+          (feature-substitute-servers)))))
