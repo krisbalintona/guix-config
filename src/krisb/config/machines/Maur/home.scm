@@ -26,7 +26,6 @@
   #:use-module (gnu services)
   #:use-module (gnu system shadow)
   #:use-module (nongnu packages mozilla) ; Firefox
-  #:use-module (krisb home services audio)
   #:use-module (krisb home services netbird)
   #:use-module (krisb config machines features vcs)
   #:use-module (krisb config machines Maur features syncthing)
@@ -56,9 +55,6 @@
              (feature-git)
              (list (service home-netbird-ui-service-type
                      (home-netbird-ui-configuration
-                      (respawn? #f)))
-                   (service home-easyeffects-service-type
-                     (home-easyeffects-configuration
                       (respawn? #f)))
 
                    (service home-niri-service-type)

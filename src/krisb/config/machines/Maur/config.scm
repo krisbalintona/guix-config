@@ -9,6 +9,7 @@
 
   #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features memory)
+  #:use-module (krisb config machines Maur features audio)
   #:use-module (krisb config machines features substitute-servers)
   #:export (Maur-config))
 
@@ -18,5 +19,6 @@
    (starting-operating-system base-operating-system)
    (features
     (list (feature-openssh)
+          (feature-easyeffects)
           (feature-earlyoom)
           (feature-substitute-servers)))))
