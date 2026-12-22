@@ -20,5 +20,6 @@
    (features
     (list (feature-openssh)
           (feature-easyeffects)
+          (feature-protocol-micro)
           (feature-earlyoom)
           (feature-substitute-servers)))))
