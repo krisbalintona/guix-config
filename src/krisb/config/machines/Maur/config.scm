@@ -9,6 +9,7 @@
 
   #:use-module (krisb config machines features substitute-servers)
   #:use-module (krisb config machines features cli)
+  #:use-module (krisb config machines features vcs)
   #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features memory)
   #:use-module (krisb config machines Maur features audio)
@@ -19,7 +20,9 @@
    (starting-home-environment base-home-environment)
    (starting-operating-system base-operating-system)
    (features
-    (list (feature-bat)
+    (list (feature-jujutsu)
+          (feature-git)
+          (feature-bat)
           (feature-atuin)
           (feature-zellij)
           (feature-direnv)

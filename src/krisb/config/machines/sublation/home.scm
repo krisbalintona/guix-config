@@ -177,8 +177,6 @@
              (feature-fish-shell)
              (feature-procs)
              (feature-hardware-control)
-             (feature-git)
-             (feature-jujutsu)
              (feature-fzf)
              (feature-editors)
              (feature-gnupg)

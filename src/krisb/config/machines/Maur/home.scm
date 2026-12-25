@@ -37,8 +37,6 @@
                     firefox))
     (services
      (append (feature-syncthing)
-             (feature-jujutsu)
-             (feature-git)
              (list (service home-netbird-ui-service-type
                      (home-netbird-ui-configuration
                       (respawn? #f)))
