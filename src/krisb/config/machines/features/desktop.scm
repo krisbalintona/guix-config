@@ -5,9 +5,11 @@
 (define-module (krisb config machines features desktop)
   #:use-module (guix gexp)
   #:use-module (gnu services)
+  #:use-module (gnu home services)
   #:use-module (gnu home services desktop) ; 'home-wayland-service-type'
   #:use-module (gnu home services niri)    ; 'home-niri-service-type'
 
+  #:use-module (krisb config common)
   #:use-module (krisb home services netbird)
 
   #:use-module (krisb features)
@@ -27,6 +29,10 @@
    (home-services-getter
     (lambda _
       (list (service home-niri-service-type)
+            (simple-service 'niri-config-files
+                home-xdg-configuration-files-service-type
+              `(("niri/config.kdl"
+                 ,(local-file (config-files-path "niri/config.kdl")))))
             ;; The 'home-wayland-service-type' provides the
             ;; 'wayland-display' Shepherd service, whose value is used
             ;; by other services to determine the value of the
