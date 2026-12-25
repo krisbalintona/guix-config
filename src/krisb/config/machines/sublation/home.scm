@@ -211,14 +211,6 @@
                     sops-secret-tinyauth-dotenv
                     sops-secret-netbird-dotenv
                     sops-secret-copyparty-dotenv
-                    (sops-secret
-                      (key '("vaultwarden" "push-installation-id"))
-                      (file (local-file sops-sublation-secrets-path))
-                      (permissions #o400))
-                    (sops-secret
-                      (key '("vaultwarden" "push-installation-key"))
-                      (file (local-file sops-sublation-secrets-path))
-                      (permissions #o400))
                     sops-secret-gluetun-dotenv
                     sops-secret-qsticky-dotenv
                     sops-secret-profilarr-dotenv
@@ -291,11 +283,11 @@
                             (cons "DIUN_WATCH_WORKERS" "10")
                             (cons "DIUN_WATCH_SCHEDULE" "0 */6 * * *") ; Every 6 hours
                             (cons "DIUN_WATCH_JITTER" "30s")
-                              
+                            
                             (cons "DIUN_PROVIDERS_DOCKER" "true")
                             (cons "DIUN_PROVIDERS_DOCKER_ENDPOINT" (string-append "unix://" podman-socket-path))
                             (cons "DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT" "true")
-              
+                            
                             (cons "DIUN_NOTIF_NTFY_ENDPOINT" "https://ntfy.home.kristofferbalintona.me")
                             (cons "DIUN_NOTIF_NTFY_TOPIC" "diun")
                             (cons "DIUN_NOTIF_NTFY_TOKEN" "tk_ukvx5fanl2hmdd9kxc7x4wx85jsax")
@@ -501,14 +493,14 @@
                        (environment
                         (list (cons "DNS_SERVER_LOG_FOLDER_PATH" container-log-dir)
                               (cons "DNS_SERVER_DOMAIN" "technitium.home.kristofferbalintona.me")
-              
+                              
                               ;; Web UI/service.  We use Caddy as a reverse proxy
                               (cons "DNS_SERVER_WEB_SERVICE_HTTP_PORT" web-ui-port)
                               (cons "DNS_SERVER_WEB_SERVICE_LOCAL_ADDRESSES" "127.0.0.1")
                               (cons "DNS_SERVER_WEB_SERVICE_REVERSE_PROXY_ADDRESSES" "127.0.0.1")
                               (cons "DNS_SERVER_WEB_SERVICE_ENABLE_HTTPS" "false") ; Default value
                               (cons "DNS_SERVER_ADMIN_PASSWORD_FILE" password-file)
-              
+                              
                               ;; Who do we allow to query the DNS server?
                               (cons "DNS_SERVER_RECURSION" "UseSpecifiedNetworkACL")
                               (cons "DNS_SERVER_RECURSION_NETWORK_ACL"
@@ -519,7 +511,7 @@
                                                    ;; "10.0.0.0/24"    ; Wireguard VPN
                                                    "100.83.0.0/16") ; Netbird
                                                  ","))
-              
+                              
                               ;; Regarding actual DNS resolution: although
                               ;; Technitium can handle DoH and DoT, we do so with
                               ;; Caddy for both.  This means we don't have to renew
@@ -536,7 +528,7 @@
                               ;; Technitium and point Caddy's caddy-l4 block at that
                               ;; port, with the PROXY protocol carrying the real
                               ;; client IP.
-              
+                              
                               "DNS_SERVER_LOG_USING_LOCAL_TIME=true" ; Default value
                               "DNS_SERVER_ENABLE_BLOCKING=true")) ; Network filtering
                        (extra-arguments
@@ -650,7 +642,7 @@
                               (cons "TINYAUTH_AUTH_TRUSTEDPROXIES" "127.0.0.1")
                               (cons "TINYAUTH_OAUTH_PROVIDERS_POCKETID_NAME" "Pocket ID")
                               (cons "TINYAUTH_OAUTH_AUTOREDIRECT" "pocketid") ; Auto-redirect to Pocket ID
-              
+                              
                               ;; Domain configs
                               ;;
                               ;; For TinyAuth to work behind a domain, each domain
@@ -720,7 +712,7 @@
                      (environment
                       (list "NETBIRD_MGMT_API_ENDPOINT=https://netbird.kristofferbalintona.me"
                             "NETBIRD_MGMT_GRPC_API_ENDPOINT=https://netbird.kristofferbalintona.me"
-              
+                            
                             ;; Web UI login details (different from the identity
                             ;; providers the server uses)
                             "USE_AUTH0=false"
@@ -791,51 +783,6 @@
                                 "-lo" "/var/log/copyparty/copyparty-%Y-%m%d-%H%M%S.txt"))
                      (auto-start? #t)
                      (respawn? #f))))))
-              (simple-service 'home-oci-vaultwarden
-                  home-oci-service-type
-                (oci-extension
-                 (networks
-                  (list
-                   (oci-network-configuration
-                    (name "vaultwarden-network"))))
-                 (containers
-                  (list
-                   (oci-container-configuration
-                     (provision "vaultwarden")
-                     (image "vaultwarden/server:latest")
-                     (environment
-                      `("DOMAIN=https://vault.home.kristofferbalintona.me"
-                        ,(cons "ADMIN_TOKEN"
-                               "$argon2id$v=19$m=19456,t=2,p=1$gbzi7DRoZ+SnGVSkAuZ482w7fkXTHrdRcHUJMG24CfI$vs2Xu3ikIopqOJYf319nGEtyz08NBuXE4I9gWVRjUew")
-                        ;; TODO 2025-12-25: Add logrotate configuration?
-                        ;; Logging
-                        "LOG_FILE=/var/log/vaultwarden/vaultwarden.log"
-                        "LOG_LEVEL=debug"
-                        "EXTENDED_LOGGING=true"
-                        ;; Push notification support.  Also requires (i) the
-                        ;; "firebaseinstallations.googleapis.com" domain not to be
-                        ;; blocked and (ii) be able to make outbound HTTPS
-                        ;; connections (e.g., requires an "external" container
-                        ;; network).  See
-                        ;; https://github.com/dani-garcia/vaultwarden/wiki/Enabling-Mobile-Client-push-notification
-                        "PUSH_ENABLED=true"
-                        ,(cons "PUSH_INSTALLATION_ID"
-                               (get-sops-secret '("vaultwarden" "push-installation-id")
-                                                #:file sops-sublation-secrets-path))
-                        ,(cons "PUSH_INSTALLATION_KEY"
-                               (get-sops-secret '("vaultwarden" "push-installation-key")
-                                                #:file sops-sublation-secrets-path))
-                        ;; Settings relevant for security.  See also
-                        ;; https://github.com/dani-garcia/vaultwarden/wiki/Hardening-Guide
-                        "SHOW_PASSWORD_HINT=false"
-                        "SIGNUPS_ALLOWED=false"))
-                     (network "vaultwarden-network")
-                     (ports '("127.0.0.1:7000:80"))
-                     (volumes
-                      '(("/home/krisbalintona/services/vaultwarden/data" . "/data")
-                        ("/home/krisbalintona/services/vaultwarden/log" . "/var/log/vaultwarden")))
-                     (auto-start? #t)
-                     (respawn? #f))))))
               (simple-service 'home-oci-gluetun
                   home-oci-service-type
                 (oci-extension
@@ -865,7 +812,7 @@
                               ;; For ProtonVPN, see
                               ;; https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/protonvpn.md
                               "VPN_SERVICE_PROVIDER=protonvpn"
-              
+                              
                               ;; Wireguard configuration
                               ;;
                               ;; Output from auto-generated Wireguard config.  See
@@ -887,7 +834,7 @@
                               ;; above)
                               "SERVER_COUNTRIES=United States"
                               "SERVER_CITIES=Chicago"
-              
+                              
                               ;; Automatically update server list.  Please see
                               ;; https://github.com/qdm12/gluetun-wiki/blob/main/setup/servers.md#update-periodically
                               ;; for the advised time periods
@@ -897,7 +844,7 @@
                               ;; - UPDATER_PROTONVPN_PASSWORD
                               "UPDATER_PERIOD=672h"
                               "UPDATER_PREFER_DIRECT_DOWNLOAD=yes"
-              
+                              
                               ;; Container firewall rules
                               ;;
                               ;; General firewall information and default behavior:
@@ -910,7 +857,7 @@
                                                        "9091"  ; Transmission web UI
                                                        "6701") ; qBittorrent web UI
                                                  ","))
-              
+                              
                               ;; HTTP proxy options: Gluetun can act as a tiny
                               ;; proxy, opening an HTTP port to use as a proxy for
                               ;; HTTP requests.
@@ -980,7 +927,7 @@
                        (environment
                         '("TZ=America/Chicago"
                           "LOG_LEVEL: INFO"
-              
+                          
                           ;; qBittorrent settings
                           ;;
                           ;; These env vars are set in --env-file:
@@ -988,7 +935,7 @@
                           "QBITTORRENT_HOST=gluetun"
                           "QBITTORRENT_PORT=6701"     ; Web UI port
                           "QBITTORRENT_HTTPS=false"
-              
+                          
                           ;; Gluetun settings
                           ;;
                           ;; These env vars are set in --env-file:
@@ -1133,7 +1080,7 @@
                           "PGID=1000"
                           "UMASK=022"
                           "ORIGIN=https://profilarr.home.kristofferbalintona.me" ; Because behind reverse proxy
-              
+                          
                           "AUTH=on"))  ; OIDC-related env vars are set in env file
                        (extra-arguments
                         (list "--env-file" env-file
@@ -1509,17 +1456,17 @@
                               (cons "ND_BASEURL" "https://navidrome.home.kristofferbalintona.me")
                               (cons "ND_PORT" port)
                               "ND_ENFORCENONROOTUSER=true"
-              
+                              
                               "ND_SCANONSTARTUP=true"
                               "ND_SCANNER_ENABLED=true"
                               "ND_PLAYLISTSPATH=playlists/**"
                               "ND_AUTOIMPORTPLAYLISTS=true"
                               "ND_AUTOTRANSCODEDOWNLOAD=true"
-              
+                              
                               "ND_BACKUP_PATH=/backups"
                               "ND_BACKUP_SCHEDULE=0 0 */2 * *"
                               "ND_BACKUP_COUNT=7"
-              
+                              
                               ;; ND_LASTFM_APIKEY and ND_LASTFM_SECRET are set in
                               ;; the env file
                               "ND_LASTFM_ENABLED=true"
@@ -1600,10 +1547,10 @@
                         "SECRET"
                         "REGISTRATION=true"
                         "ADMIN_ENABLED=true"
-              
+                        
                         ;;; Media sources
                         "TMDB_LANG=en-US"
-              
+                        
                         ;;; Media imports
                         "STEAM_API_KEY"
                         ;; I have a public Anilist account but set up an API client
@@ -1715,7 +1662,7 @@
                        (volumes '(("/home/krisbalintona/services/yamtrack/data" . "/yamtrack/db")))
                        (auto-start? #t)
                        (respawn? #f))
-              
+                     
                      ;; Helper containers
                      (oci-container-configuration
                        (provision "immich-redis")
@@ -1764,7 +1711,7 @@
                           ;; configuration option in Stash's config.yml file.  See
                           ;; https://docs.stashapp.cc/guides/advanced-configuration-options/#external-host
                           "STASH_PORT=9999"
-              
+                          
                           ;; See mounted volumes
                           "STASH_STASH=/data/"
                           "STASH_METADATA=/metadata/"
