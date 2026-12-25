@@ -12,6 +12,7 @@
   #:use-module (krisb config machines features vcs)
   #:use-module (krisb config machines features shell)
   #:use-module (krisb config machines features audio)
+  #:use-module (krisb config machines features desktop)
   #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features memory)
   #:export (Maur-config))
@@ -21,7 +22,10 @@
    (starting-home-environment base-home-environment)
    (starting-operating-system base-operating-system)
    (features
-    (list (feature-jujutsu)
+    (list (feature-niri)
+          (feature-netbird)
+
+          (feature-jujutsu)
           (feature-git)
           (feature-bat)
           (feature-atuin)
