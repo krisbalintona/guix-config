@@ -10,6 +10,11 @@
   #:use-module (krisb features)
   #:export (feature-openssh))
 
+
+;;
+;;; OpenSSH
+;;
+
 (define (feature-openssh)
   (krisb-feature
    (name 'openssh)

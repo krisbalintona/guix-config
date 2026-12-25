@@ -13,6 +13,11 @@
   #:use-module ((krisb config machines Maur system) #:prefix Maur:)
   #:export (feature-earlyoom))
 
+
+;;
+;;; EarlyOOM
+;;
+
 ;; Script for notification via 'notify-send'.  Refer to Earlyoom
 ;; documentation: https://github.com/rfjakob/earlyoom#notifications
 (define earlyoom-notify

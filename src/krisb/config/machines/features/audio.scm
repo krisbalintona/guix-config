@@ -2,7 +2,7 @@
 ;;;
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 
-(define-module (krisb config machines Maur features audio)
+(define-module (krisb config machines features audio)
   #:use-module (guix gexp)
   #:use-module (gnu services)
   #:use-module (gnu services base)

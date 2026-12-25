@@ -11,9 +11,9 @@
   #:use-module (krisb config machines features cli)
   #:use-module (krisb config machines features vcs)
   #:use-module (krisb config machines features shell)
+  #:use-module (krisb config machines features audio)
   #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features memory)
-  #:use-module (krisb config machines Maur features audio)
   #:export (Maur-config))
 
 (define Maur-config
