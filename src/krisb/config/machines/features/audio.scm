@@ -6,11 +6,25 @@
   #:use-module (guix gexp)
   #:use-module (gnu services)
   #:use-module (gnu services base)
+  #:use-module (gnu home services sound) ; 'home-pipewire-service-type'
 
   #:use-module (krisb features)
   #:use-module (krisb home services audio)
-  #:export (feature-easyeffects
+  #:export (feature-pipewire
+            feature-easyeffects
             feature-protocol-micro))
+
+
+;;
+;;; Pipewire
+;;
+
+(define (feature-pipewire)
+  (krisb-feature
+   (name 'pipewire)
+   (home-services-getter
+    (lambda _
+      (list (service home-pipewire-service-type))))))
 
 
 ;;

@@ -15,6 +15,7 @@
   #:use-module (krisb config machines features desktop)
   #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features memory)
+  #:use-module (krisb config machines Maur features syncthing)
   #:export (Maur-config))
 
 (define Maur-config
@@ -22,7 +23,8 @@
    (starting-home-environment base-home-environment)
    (starting-operating-system base-operating-system)
    (features
-    (list (feature-niri)
+    (list (feature-pipewire)
+          (feature-niri)
           (feature-netbird)
 
           (feature-jujutsu)
@@ -40,6 +42,7 @@
           (feature-cli-essentials)
           (feature-base-environment)
 
+          (feature-syncthing)
           (feature-openssh)
           (feature-easyeffects)
           (feature-protocol-micro)

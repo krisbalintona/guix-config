@@ -13,7 +13,8 @@
   #:use-module (krisb features)
   #:use-module (krisb config machines features audio)
   #:export (feature-niri
-            feature-netbird))
+            feature-netbird
+            feature-syncthing))
 
 
 ;;

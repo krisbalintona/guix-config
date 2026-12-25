@@ -6,9 +6,7 @@
   #:use-module (guix gexp)
   #:use-module (gnu home)
   #:use-module (gnu home services)
-  #:use-module (gnu home services sound)
   #:use-module (gnu home services shells)
-  #:use-module (gnu home services syncthing) ; syncthing
   #:use-module (gnu packages linux)
   #:use-module (gnu packages window-management)
   #:use-module (gnu packages version-control)
@@ -19,8 +17,6 @@
   #:use-module (gnu services)
   #:use-module (gnu system shadow)
   #:use-module (nongnu packages mozilla) ; Firefox
-  #:use-module (krisb config machines features vcs)
-  #:use-module (krisb config machines Maur features syncthing)
   #:export (base-home-environment))
 
 (define base-home-environment
@@ -32,7 +28,4 @@
                     wlr-randr
                     xdg-utils
                     firefox))
-    (services
-     (append (feature-syncthing)
-             (list (service home-pipewire-service-type))
-             %base-home-services))))
+    (services %base-home-services)))
