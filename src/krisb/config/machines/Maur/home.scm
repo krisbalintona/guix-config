@@ -50,15 +50,5 @@
                    ;; currently instantiates it, so I instantiate it
                    ;; myself.  If in the future I use a service-type
                    ;; that does instantiate it, I can delete this one.
-                   (service home-wayland-service-type 30)
-
-                   (service home-bash-service-type)
-                   (service home-fish-service-type)
-
-                   (service home-files-service-type
-                     `((".guile" ,%default-dotguile)
-                       (".Xdefaults" ,%default-xdefaults)))
-                   (service home-xdg-configuration-files-service-type
-                     `(("gdb/gdbinit" ,%default-gdbinit)
-                       ("nano/nanorc" ,%default-nanorc))))
+                   (service home-wayland-service-type 30))
              %base-home-services))))

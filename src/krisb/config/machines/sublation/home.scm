@@ -172,9 +172,6 @@
     
     (services
      (append (feature-syncthing)
-             (feature-base-environment)
-             (feature-bash-shell)
-             (feature-fish-shell)
              (feature-procs)
              (feature-hardware-control)
              (feature-fzf)
