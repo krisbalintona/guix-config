@@ -11,18 +11,13 @@
   #:use-module (gnu home services shells)
   #:use-module (gnu home services niri) ; 'home-niri-service-type'
   #:use-module (gnu home services syncthing) ; syncthing
-  #:use-module (gnu packages base)      ; gnu-make
   #:use-module (gnu packages linux)
-  #:use-module (gnu packages admin)     ; tree
   #:use-module (gnu packages window-management)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages ssh)         ; x11-ssh-askpass
   #:use-module (gnu packages vim)         ; neovim
-  #:use-module (gnu packages rust-apps)   ; fd
-  #:use-module (gnu packages shellutils)  ; direnv
   #:use-module (gnu packages freedesktop) ; xdg-utils
   #:use-module (gnu packages music)       ; playerctl
-  #:use-module (gnu packages compression) ; zip
   #:use-module (gnu services)
   #:use-module (gnu system shadow)
   #:use-module (nongnu packages mozilla) ; Firefox
@@ -35,20 +30,11 @@
   (home-environment
     (packages (list x11-ssh-askpass
                     neovim
-                    fd
-                    tree
                     noctalia-shell
                     playerctl
                     wlr-randr
                     xdg-utils
-                    direnv
-                    firefox
-                    gnu-make
-                    zip
-                    unzip
-                    tar
-                    btop
-                    ripgrep))
+                    firefox))
     (services
      (append (feature-syncthing)
              (feature-jujutsu)

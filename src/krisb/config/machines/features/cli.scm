@@ -29,6 +29,7 @@
 
   #:use-module (krisb services utils)
   #:use-module (krisb services shells)
+  #:use-module (krisb features)
   #:use-module (krisb config common)
   #:export (feature-cli-essentials
             feature-software-development
@@ -49,17 +50,21 @@
 ;;;
 
 (define (feature-cli-essentials)
-  (list (simple-service 'cli-essentials-packages
-            home-profile-service-type
-          (list coreutils
-                findutils
-                diffutils
-                file
-                grep
-                sed
-                less
-                which
-                parted))))
+  (krisb-feature
+   (name 'cli-essentials)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'cli-essentials-packages
+                home-profile-service-type
+              (list coreutils
+                    findutils
+                    diffutils
+                    file
+                    grep
+                    sed
+                    less
+                    which
+                    parted)))))))
 
 
 ;;;
@@ -69,16 +74,20 @@
 ;; programming languages
 
 (define (feature-software-development)
-  (list (simple-service 'software-development-packages
-            home-profile-service-type
-          (list tree
-                ripgrep
-                fd
-                jq
-                rsync
-                gnu-make                ; make
-                cmake
-                python))))
+  (krisb-feature
+   (name 'cli-software-development)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'software-development-packages
+                home-profile-service-type
+              (list tree
+                    ripgrep
+                    fd
+                    jq
+                    rsync
+                    gnu-make                ; make
+                    cmake
+                    python)))))))
 
 
 ;;;
@@ -86,14 +95,18 @@
 ;;;
 
 (define (feature-file-archivers)
-  (list (simple-service 'file-archiver-packages
-            home-profile-service-type
-          (list unzip
-                zip
-                gzip
-                bzip2
-                xz
-                tar))))
+  (krisb-feature
+   (name 'cli-file-archivers)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'file-archivers-packages
+                home-profile-service-type
+              (list unzip
+                    zip
+                    gzip
+                    bzip2
+                    xz
+                    tar)))))))
 
 
 ;;;
@@ -101,12 +114,16 @@
 ;;;
 
 (define (feature-system-monitoring)
-  (list (simple-service 'system-monitoring-packages
-            home-profile-service-type
-          (list btop
-                glances
-                nmon
-                atop))))
+  (krisb-feature
+   (name 'cli-system-monitoring)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'system-monitoring-packages
+                home-profile-service-type
+              (list btop
+                    glances
+                    nmon
+                    atop)))))))
 
 
 ;;;
@@ -114,38 +131,48 @@
 ;;;
 
 (define (feature-zoxide)
-  (list (simple-service 'zoxide-package
-            home-zoxide-service-type
-          (home-zoxide-configuration
-            (zoxide (@ (abbe packages rust) zoxide))))
-        (simple-service 'zoxide-fish
-            home-fish-service-type
-          (home-fish-extension
-            (abbreviations '(("cd" . "z")))))))
+  (krisb-feature
+   (name 'zoxide)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'zoxide-package
+                home-zoxide-service-type
+              (home-zoxide-configuration
+                (zoxide (@ (abbe packages rust) zoxide))))
+            ;; Fish
+            (simple-service 'zoxide-fish
+                home-fish-service-type
+              (home-fish-extension
+                (abbreviations '(("cd" . "z"))))))))))
 
 
 ;;;
 ;;; Bat
 ;;;
-;; Configurable. Options include output with syntax highlighting, line
-;; numbers, and automatic piping to 'less'.
+;; Configurable.  Options include output with syntax highlighting,
+;; line numbers, and automatic piping to 'less'.
 
 (define (feature-bat)
-  (list (simple-service 'bat-package
-            home-profile-service-type
-          (list (@ (abbe packages rust) bat)))
-        (simple-service 'bat-fish
-            home-fish-service-type
-          (home-fish-extension
-            (aliases
-             `(("cat" . ,(string-join '("bat" "--theme=ansi"
-                                        "--style=plain,header-filesize,grid,snip --paging auto"
-                                        "--italic-text=always --nonprintable-notation=caret")))))))
-        (simple-service 'bat-env-vars
-            home-environment-variables-service-type
-          ;; Use bat as a pager for man.  Taken from
-          ;; https://github.com/sharkdp/bat?tab=readme-ov-file#man
-          '(("MANPAGER" . "sh -c 'sed -u -e \"s/\\x1B\\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'")))))
+  (krisb-feature
+   (name 'bat)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'bat-package
+                home-profile-service-type
+              (list (@ (abbe packages rust) bat)))
+            (simple-service 'bat-env-vars
+                home-environment-variables-service-type
+              ;; Use bat as a pager for man.  Taken from
+              ;; https://github.com/sharkdp/bat?tab=readme-ov-file#man
+              '(("MANPAGER" . "sh -c 'sed -u -e \"s/\\x1B\\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'")))
+            ;; Fish
+            (simple-service 'bat-fish
+                home-fish-service-type
+              (home-fish-extension
+                (aliases
+                 `(("cat" . ,(string-join '("bat" "--theme=ansi"
+                                            "--style=plain,header-filesize,grid,snip --paging auto"
+                                            "--italic-text=always --nonprintable-notation=caret"))))))))))))
 
 
 ;;;
@@ -211,16 +238,20 @@
 ;; https://docs.atuin.sh/cli/self-hosting/server-setup/
 
 (define (feature-atuin)
-  (list (let ((flags '("--disable-up-arrow")))
-          (simple-service 'atuin
-              home-atuin-service-type
-            (home-atuin-configuration
-              (atuin-fish-flags flags)
-              (atuin-bash-flags flags))))
-        (simple-service 'atuin-config-files
-            home-xdg-configuration-files-service-type
-          `(("atuin/config.toml"
-             ,(local-file (config-files-path "atuin/config.toml")))))))
+  (krisb-feature
+   (name 'atuin)
+   (home-services-getter
+    (lambda _
+      (list (let ((flags '("--disable-up-arrow")))
+              (simple-service 'atuin
+                  home-atuin-service-type
+                (home-atuin-configuration
+                  (atuin-fish-flags flags)
+                  (atuin-bash-flags flags))))
+            (simple-service 'atuin-config-files
+                home-xdg-configuration-files-service-type
+              `(("atuin/config.toml"
+                 ,(local-file (config-files-path "atuin/config.toml"))))))))))
 
 
 ;;;
@@ -230,18 +261,22 @@
 ;; tmux.
 
 (define (feature-zellij)
-  (list (simple-service 'zellij-package
-            home-profile-service-type
-          (list (@ (abbe packages rust) zellij)))
-        (simple-service 'zellij-config-files
-            direct-symlink-service-type
-          (list (direct-symlink-configuration
-                 (link-path
-                  #~(string-append (or (getenv "XDG_CONFIG_HOME")
-                                       (string-append (getenv "HOME") "/.config"))
-                                   "/zellij/config.kdl"))
-                 (target-path
-                  (config-files-path "zellij/config.kdl")))))))
+  (krisb-feature
+   (name 'zellij)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'zellij-package
+                home-profile-service-type
+              (list (@ (abbe packages rust) zellij)))
+            (simple-service 'zellij-config-files
+                direct-symlink-service-type
+              (list (direct-symlink-configuration
+                     (link-path
+                      #~(string-append (or (getenv "XDG_CONFIG_HOME")
+                                           (string-append (getenv "HOME") "/.config"))
+                                       "/zellij/config.kdl"))
+                     (target-path
+                      (config-files-path "zellij/config.kdl"))))))))))
 
 
 ;;;
@@ -250,21 +285,25 @@
 ;; Directory-local environments
 
 (define (feature-direnv)
-  (list (simple-service 'direnv-package
-            home-profile-service-type
-          (list (@ (abbe packages golang) direnv/update)))
-        ;; Fish
-        (simple-service 'direnv-fish
-            home-fish-service-type
-          (home-fish-extension
-            (config
-             (list (plain-file "direnv_setup.fish" "direnv hook fish | source")))))
-        ;; Bash
-        (simple-service 'direnv-bash
-            home-bash-service-type
-          (home-bash-extension
-            (bashrc
-             (list (plain-file "direnv_setup.bash" "eval \"$(direnv hook bash)\"")))))))
+  (krisb-feature
+   (name 'direnv)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'direnv-package
+                home-profile-service-type
+              (list (@ (abbe packages golang) direnv/update)))
+            ;; Fish
+            (simple-service 'direnv-fish
+                home-fish-service-type
+              (home-fish-extension
+                (config
+                 (list (plain-file "direnv_setup.fish" "direnv hook fish | source")))))
+            ;; Bash
+            (simple-service 'direnv-bash
+                home-bash-service-type
+              (home-bash-extension
+                (bashrc
+                 (list (plain-file "direnv_setup.bash" "eval \"$(direnv hook bash)\""))))))))))
 
 
 ;;;

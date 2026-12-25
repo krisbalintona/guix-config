@@ -7,10 +7,11 @@
   #:use-module (krisb config machines Maur home)
   #:use-module (krisb config machines Maur system)
 
+  #:use-module (krisb config machines features substitute-servers)
+  #:use-module (krisb config machines features cli)
   #:use-module (krisb config machines Maur features auth)
   #:use-module (krisb config machines Maur features memory)
   #:use-module (krisb config machines Maur features audio)
-  #:use-module (krisb config machines features substitute-servers)
   #:export (Maur-config))
 
 (define Maur-config
@@ -18,7 +19,16 @@
    (starting-home-environment base-home-environment)
    (starting-operating-system base-operating-system)
    (features
-    (list (feature-openssh)
+    (list (feature-bat)
+          (feature-atuin)
+          (feature-zellij)
+          (feature-direnv)
+          (feature-system-monitoring)
+          (feature-file-archivers)
+          (feature-software-development)
+          (feature-zoxide)
+          (feature-cli-essentials)
+          (feature-openssh)
           (feature-easyeffects)
           (feature-protocol-micro)
           (feature-earlyoom)
