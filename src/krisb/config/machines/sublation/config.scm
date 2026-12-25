@@ -8,6 +8,7 @@
   #:use-module (krisb config machines sublation system)
 
   #:use-module (krisb config machines features substitute-servers)
+  #:use-module (krisb config machines sublation features dawarich)
   #:export (sublation-config))
 
 (define sublation-config
@@ -15,4 +16,5 @@
    (starting-home-environment base-home-environment)
    (starting-operating-system base-operating-system)
    (features
-    (list (feature-substitute-servers)))))
+    (list (feature-dawarich)
+          (feature-substitute-servers)))))

@@ -689,3 +689,10 @@ crowdsec.home.kristofferbalintona.me {
 	reverse_proxy 127.0.0.1:3200
 	import policy_private
 }
+
+# ** Dawarich
+
+dawarich.home.kristofferbalintona.me {
+	reverse_proxy 127.0.0.1:3500
+	import policy_private
+}
