@@ -2,7 +2,7 @@
 ;;;
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 
-(define-module (krisb config machines sublation features cli)
+(define-module (krisb config machines features cli)
   #:use-module (guix gexp)
 
   #:use-module (gnu packages base)
