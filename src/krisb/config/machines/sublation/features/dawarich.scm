@@ -116,12 +116,25 @@
                   "STORE_GEODATA=true"
                   "SIDEKIQ_EMBEDDED=true"
                   "WEB_CONCURRENCY=0"
-                  "BACKGROUND_PROCESSING_CONCURRENCY=2"))
+                  "BACKGROUND_PROCESSING_CONCURRENCY=2"
+
+                  ;; OIDC integration.  Sensitive env vars for OIDC
+                  ;; are stored in the --env-file
+                  (cons "OIDC_PROVIDER_NAME" "Pocket ID")
+                  (cons "OIDC_ISSUER" "https://pocket-id.kristofferbalintona.me")
+                  (cons "OIDC_REDIRECT_URI" "https://dawarich.home.kristofferbalintona.me/users/auth/openid_connect/callback")
+                  (cons "ALLOW_EMAIL_PASSWORD_REGISTRATION" "false")
+                  (cons "ALLOW_EMAIL_PASSWORD_LOGIN" "false")))
            (extra-arguments
-            (list "--env-file" env-file ; DATABASE_PASSWORD
-                  "--stop-timeout=60"
-                  "--cpus=1.0"
-                  "--memory=4g"))
+            (list
+             ;; For reaching the Pocket ID container's endpoint
+             ;; published on the host
+             "--add-host" "pocket-id.kristofferbalintona.me:host-gateway"
+
+             "--env-file" env-file ; Contains DATABASE_PASSWORD and OIDC secrets
+             "--stop-timeout=60"
+             "--cpus=1.0"
+             "--memory=4g"))
            (ports
             (list (string-append "127.0.0.1:" app-port ":" app-port)))
            (volumes
