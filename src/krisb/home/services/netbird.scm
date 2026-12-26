@@ -16,6 +16,9 @@
 ;;
 ;;; Netbird desktop UI
 ;;
+
+;; FIXME 2026-12-25: Use `define-configuration/no-serialization' here
+;; instead of `define-record-type*'?
 (define-record-type* <home-netbird-ui-configuration>
   home-netbird-ui-configuration make-home-netbird-ui-configuration
   home-netbird-ui-configuration?

@@ -43,6 +43,7 @@
           (feature-cli-essentials)
           (feature-base-environment)
 
+          (feature-foot-server)
           (feature-syncthing)
           (feature-openssh)
           (feature-easyeffects)

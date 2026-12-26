@@ -12,13 +12,15 @@
 
   #:use-module (krisb config common)
   #:use-module (krisb home services netbird)
+  #:use-module (krisb home services foot)
 
   #:use-module (krisb features)
   #:use-module (krisb config machines features audio)
   #:export (feature-niri
             feature-noctalia
             feature-netbird
-            feature-syncthing))
+            feature-syncthing
+            feature-foot-server))
 
 
 ;;
@@ -83,3 +85,21 @@
       (list (service home-netbird-ui-service-type
               (home-netbird-ui-configuration
                (respawn? #f))))))))
+
+
+;;
+;;; Foot server
+;;
+
+(define (feature-foot-server)
+  (krisb-feature
+   (name 'foot-server)
+   (home-services-getter
+    (lambda _
+      (list (service home-foot-server-service-type
+              (home-foot-server-configuration
+               (respawn? #f)))
+            (simple-service 'foot-config-files
+                home-xdg-configuration-files-service-type
+              `(("foot/foot.ini"
+                 ,(local-file (config-files-path "foot/foot.ini"))))))))))
