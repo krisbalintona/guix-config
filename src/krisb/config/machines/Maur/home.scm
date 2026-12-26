@@ -8,7 +8,7 @@
   #:use-module (gnu home services)
   #:use-module (gnu home services shells)
   #:use-module (gnu packages linux)
-  #:use-module (gnu packages window-management)
+  #:use-module (gnu packages window-management) ; 'wlr-randr'
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages ssh)         ; x11-ssh-askpass
   #:use-module (gnu packages vim)         ; neovim
@@ -23,7 +23,6 @@
   (home-environment
     (packages (list x11-ssh-askpass
                     neovim
-                    noctalia-shell
                     playerctl
                     wlr-randr
                     xdg-utils

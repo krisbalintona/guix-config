@@ -1,0 +1,263 @@
+# SPDX-FileCopyrightText: 2026 Kristoffer Balintona <krisbalintona@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[audio]
+enable_overdrive = true
+
+[backdrop]
+blur_intensity = 0.24999999441206455
+enabled = true
+tint_intensity = 0.099999997764825821
+
+[bar.default]
+background_opacity = 0.84999998100101948
+center = [ "notifications", "clock", "media" ]
+end = [ "tray", "group:g1", "volume", "brightness", "battery", "power_profile", "session" ]
+layer = "overlay"
+radius = 16
+reserve_space = false
+show_on_workspace_switch = false
+smart_auto_hide = true
+start = [ "wallpaper", "control-center", "launcher", "workspaces" ]
+thickness = 32
+
+    [bar.default.dead_zone]
+    click_through = true
+
+    [[bar.default.capsule_group]]
+    accordion = true
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface"
+    id = "g1"
+    members = [ "clipboard", "network", "bluetooth" ]
+    opacity = 0.30000001192092896
+    padding = 6.0
+
+[battery]
+warning_threshold = 15
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[control_center]
+width = 800
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "clipboard"
+
+[desktop_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 800.00006103515625
+    cy = 533.5
+    output = "eDP-1"
+    placement_height = 1067.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+
+[idle]
+behavior_order = [ "screen-off", "idle-behavior", "lock", "lock-and-suspend" ]
+
+    [idle.behavior.idle-behavior]
+    action = "suspend"
+    enabled = true
+    lock_before_suspend = false
+    timeout = 1800.0
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = false
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 600.0
+
+[location]
+address = "Chicago"
+
+[lockscreen]
+lock_before_suspend = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.00006103515625
+    cy = 905.17181396484375
+    output = "eDP-1"
+    placement_height = 1067.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+temperature_night = 2600
+
+[plugin_settings."piero-93/battery-power-management"]
+show_balanced_icon = true
+
+[plugins]
+enabled = []
+
+[shell]
+app_icon_color = "primary_container"
+external_ip_enabled = true
+font_family = "DejaVu Sans Condensed"
+telemetry_enabled = true
+time_format = "{:%I:%M}"
+
+    [shell.animation]
+    speed = 1.5000000223517418
+
+    [shell.launcher]
+    app_grid = true
+    compact = true
+    search_position = "top"
+    show_navigation_labels = false
+    show_session_button = false
+
+    [shell.session]
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "suspend"
+        countdown_seconds = 4.0
+        enabled = true
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "5"
+        variant = "destructive"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "4"
+        variant = "default"
+
+[theme]
+builtin = "Ayu"
+community_palette = "Oxocarbon"
+mode = "light"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+[wallpaper]
+directory = "/home/krisbalintona/Pictures"
+
+    [wallpaper.default]
+    path = "/home/krisbalintona/Pictures/gnome-blobs.webp"
+
+    [wallpaper.last]
+    path = "/home/krisbalintona/Pictures/gnome-blobs.webp"
+
+[weather]
+unit = "imperial"
+
+[widget.battery]
+color = "secondary"
+display_mode = "graphic"
+
+[widget.brightness]
+enabled = false
+
+[widget.clock]
+format = "{:%m/%d %I:%M}"
+
+[widget.network]
+enabled = false
+
+[widget.volume]
+enabled = false

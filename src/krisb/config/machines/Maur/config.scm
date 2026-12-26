@@ -24,6 +24,7 @@
    (starting-operating-system base-operating-system)
    (features
     (list (feature-pipewire)
+          (feature-noctalia)
           (feature-niri)
           (feature-netbird)
 

@@ -4,6 +4,7 @@
 
 (define-module (krisb config machines features desktop)
   #:use-module (guix gexp)
+  #:use-module (gnu packages window-management) ; 'noctalia-shell'
   #:use-module (gnu services)
   #:use-module (gnu home services)
   #:use-module (gnu home services desktop) ; 'home-wayland-service-type'
@@ -15,6 +16,7 @@
   #:use-module (krisb features)
   #:use-module (krisb config machines features audio)
   #:export (feature-niri
+            feature-noctalia
             feature-netbird
             feature-syncthing))
 
@@ -41,6 +43,32 @@
             ;; future I use a service-type that does instantiate it, I
             ;; can delete this one.
             (service home-wayland-service-type))))))
+
+
+;;
+;;; Noctalia shell
+;;
+
+(define (feature-noctalia)
+  (krisb-feature
+   (name 'noctalia)
+   (home-services-getter
+    (lambda _
+      (list (simple-service 'noctalia-package
+                home-profile-service-type
+              (list noctalia-shell))
+            ;; To understand the two-layered approach to configuration
+            ;; Noctalia uses, read
+            ;; https://docs.noctalia.dev/noctalia/configuration/.
+            ;;
+            ;; For how to export settings, see
+            ;; https://docs.noctalia.dev/noctalia/configuration/?section=exporting-config#exporting-config.
+            ;; For example, one can set settings in the GUI and export
+            ;; them into a .toml file.
+            (simple-service 'noctalia-config-files
+                home-xdg-configuration-files-service-type
+              `(("noctalia/config.toml"
+                 ,(local-file (config-files-path "noctalia/config.toml"))))))))))
 
 
 ;;
